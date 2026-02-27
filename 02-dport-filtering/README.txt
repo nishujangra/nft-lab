@@ -1,17 +1,31 @@
-Understand tcp dport
+==========================
+GOAL
+==========================
+
+Understand how tcp dport filtering works.
 
 
-now test again
+== DESCRIPTION
 
-curl http://127.0.0.1:8080
+The server blocks incoming requests on a specific destination port.
 
 
-it fails
-why
+== TEST
 
-tcp dport 8080
+1. Try to send a request to port 8080:
 
-means:
+   curl http://127.0.0.1:8080
+
+
+2. Observe the result:
+
+   It fails.
+
+
+== EXPLANATION
+
+The rule "tcp dport 8080" means:
 
 Drop packets whose destination port is 8080
-That is the request packet
+
+This applies to request packets (incoming traffic).
