@@ -5,6 +5,13 @@ table inet lab {
         type filter hook input priority 0;
         policy accept;
 
-        tcp sport 8080 drop
+        tcp sport 8080 log prefix "SPORT_INPUT 8080: "
+    }
+
+    chain output {
+        type filter hook output priority 0;
+        policy accept;
+
+        tcp sport 8080 log prefix "SPORT_OUTPUT 8080: "
     }
 }
