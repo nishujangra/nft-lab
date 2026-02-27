@@ -5,13 +5,13 @@ table inet lab {
         type filter hook input priority 0;
         policy accept;
 
-        tcp log prefix "INPUT: "
+        meta l4proto tcp log prefix "INPUT: "
     }
 
     chain output {
         type filter hook output priority 0;
         policy accept;
 
-        tcp log prefix "OUTPUT: "
+        meta l4proto tcp log prefix "OUTPUT: "
     }
 }
