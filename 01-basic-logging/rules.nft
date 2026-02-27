@@ -5,13 +5,26 @@ table inet lab {
         type filter hook input priority 0;
         policy accept;
 
-        meta l4proto tcp log prefix "INPUT: "
+        # for all tcp packets
+        # meta l4proto tcp log prefix "INPUT: "
+
+        # just http
+        # meta l4proto tcp tcp dport 80 log prefix "OUTPUT: "
+        # meta l4proto tcp -> macthes tcp packets
+        # tcp dport 80 -> only packets comming at 80
+
+        # just https
+        # meta l4proto tcp tcp dport 443 log prefix "OUTPUT: "
+
+        # curl test
+        meta l4proto tcp tcp dport 8080 log prefix "CURL_TEST_IN: "
     }
 
     chain output {
         type filter hook output priority 0;
         policy accept;
 
-        meta l4proto tcp log prefix "OUTPUT: "
+        # log only curl traffic going to port 8080
+        meta l4proto tcp tcp dport 8080 log prefix "CURL_TEST_OUT: "
     }
 }
