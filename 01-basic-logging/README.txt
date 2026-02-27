@@ -2,27 +2,42 @@
 GOAL
 ==========================
 
-Just observe source and destination fields.
+Observe source and destination fields in kernel logs.
 
 
 == TEST
 
-Run a test server
+1. Run a test server:
 
-python3 -m http.server 8080
-
-
-
-Send request (from another machine)
-
-curl http://192.168.1.13:8080
+   python3 -m http.server 8080
 
 
+2. Send request from another machine:
 
-Observer logs
+   curl http://192.168.1.13:8080
 
-sudo journalctl -f | grep CURL_TEST
 
-or
+3. Observe logs:
 
-sudo dmesg -w | grep CURL_TEST
+   sudo journalctl -f | grep CURL_TEST
+
+   # or
+
+   sudo dmesg -w | grep CURL_TEST
+
+
+== EXPECTED OUTPUT
+
+Feb 27 15:18:50 vbox kernel: CURL_TEST_IN: IN=enp0s3 OUT= MAC=08:00:27:eb:e6:11:7c:21:4a:0b:6c:fb:08:00 SRC=192.168.1.107 DST=192.168.1.13 LEN=52 TOS=0x00 PREC=0x00 TTL=64 ID=25358 DF PROTO=TCP SPT=57370 DPT=8080 WINDOW=502 RES=0x00 ACK URGP=0
+Feb 27 15:18:50 vbox kernel: CURL_TEST_IN: IN=enp0s3 OUT= MAC=08:00:27:eb:e6:11:7c:21:4a:0b:6c:fb:08:00 SRC=192.168.1.107 DST=192.168.1.13 LEN=133 TOS=0x00 PREC=0x00 TTL=64 ID=25359 DF PROTO=TCP SPT=57370 DPT=8080 WINDOW=502 RES=0x00 ACK PSH URGP=0
+Feb 27 15:18:50 vbox kernel: CURL_TEST_IN: IN=enp0s3 OUT= MAC=08:00:27:eb:e6:11:7c:21:4a:0b:6c:fb:08:00 SRC=192.168.1.107 DST=192.168.1.13 LEN=52 TOS=0x00 PREC=0x00 TTL=64 ID=25360 DF PROTO=TCP SPT=57370 DPT=8080 WINDOW=501 RES=0x00 ACK URGP=0
+Feb 27 15:18:50 vbox kernel: CURL_TEST_IN: IN=enp0s3 OUT= MAC=08:00:27:eb:e6:11:7c:21:4a:0b:6c:fb:08:00 SRC=192.168.1.107 DST=192.168.1.13 LEN=52 TOS=0x00 PREC=0x00 TTL=64 ID=25361 DF PROTO=TCP SPT=57370 DPT=8080 WINDOW=524 RES=0x00 ACK URGP=0
+Feb 27 15:18:50 vbox kernel: CURL_TEST_IN: IN=enp0s3 OUT= MAC=08:00:27:eb:e6:11:7c:21:4a:0b:6c:fb:08:00 SRC=192.168.1.107 DST=192.168.1.13 LEN=52 TOS=0x00 PREC=0x00 TTL=64 ID=25362 DF PROTO=TCP SPT=57370 DPT=8080 WINDOW=524 RES=0x00 ACK FIN URGP=0
+
+
+== Analysis
+
+client (192.168.1.107) -> Server (192.168.1.13)
+
+SRC=192.168.1.107
+DST=192.168.1.13
