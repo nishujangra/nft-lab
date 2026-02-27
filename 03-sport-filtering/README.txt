@@ -22,11 +22,11 @@ request will reach the server but the reply won't come
 
 3. Observe logs:
 
-   sudo journalctl -f | grep CURL_TEST
+   sudo journalctl -f | grep SPORT_
 
    # or
 
-   sudo dmesg -w | grep CURL_TEST
+   sudo dmesg -w | grep SPORT_
 
 
 

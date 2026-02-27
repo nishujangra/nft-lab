@@ -13,5 +13,6 @@ table inet lab {
         policy accept;
 
         tcp sport 8080 log prefix "SPORT_OUTPUT 8080: "
+        tcp sport 8080 drop
     }
 }
