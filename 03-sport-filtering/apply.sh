@@ -1,0 +1,1 @@
+sudo nft -f rules.nft

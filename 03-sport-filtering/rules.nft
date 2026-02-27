@@ -1,0 +1,10 @@
+flush ruleset
+
+table inet lab {
+    chain input {
+        type filter hook input priority 0;
+        policy accept;
+
+        tcp sport 8080 drop
+    }
+}
