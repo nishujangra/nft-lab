@@ -6,6 +6,10 @@ table inet lab {
         policy accept;
 
         tcp sport 8080 log prefix "SPORT_INPUT 8080: "
+        
+        # tcp sport 8080 drop
+        # to bloick client sending request from 8080 port
+        # sport in input chain is very specific
     }
 
     chain output {

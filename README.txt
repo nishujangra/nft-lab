@@ -1,10 +1,63 @@
+==========================
+NFT LAB
+==========================
+
 A minimal lab to understand how source and destination IP/ports work in nftables.
 
-This repo teaches:
 
-1. ip saddr
-2. ip daddr
-3. tcp sport
-4. tcp dport
+=== CONCEPTS
 
-How request/response packets behave
+
+== Case 1: You Host a Service (e.g., port 8080) (nftables on server perspective)
+
+Incoming request (input chain)
+
+SRC = client_ip
+SPT = random
+DST = your_ip
+DPT = 8080
+
+So in input:
+- tcp dport 8080 → matches client requests
+- tcp sport 8080 → ❌ does NOT match (because SPT is random)
+
+
+Reply packet (output chain)
+
+SRC = your_ip
+SPT = 8080
+DST = client_ip
+DPT = random
+
+So in output:
+- tcp sport 8080 → matches replies
+- tcp dport 8080 → ❌ does NOT match (because DPT is random)
+
+
+== Case 2: You Are the Client (you curl remote:8080) (nftables on client perspective)
+
+You run:
+
+curl http://remote:8080
+
+Outgoing request (output chain)
+
+SRC = your_ip
+SPT = random
+DST = remote_ip
+DPT = 8080
+
+So in output:
+- tcp dport 8080 → matches request
+- tcp sport 8080 → ❌ does NOT match
+
+Incoming reply (input chain)
+
+SRC = remote_ip
+SPT = 8080
+DST = your_ip
+DPT = random
+
+So in input:
+- tcp sport 8080 → matches reply
+-  tcp dport 8080 → ❌ does NOT match
