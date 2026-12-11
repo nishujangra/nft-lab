@@ -1,0 +1,11 @@
+flush ruleset
+
+table ip nat {
+    chain postrouting {
+        type nat hook postrouting priority srcnat;
+        policy accept;
+
+        # same as snat, but address is picked from wan0 at connection time
+        oifname "wan0" ip saddr 10.0.1.0/24 counter masquerade
+    }
+}

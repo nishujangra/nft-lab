@@ -1,0 +1,59 @@
+# lan (10.0.1.2) <-> (10.0.1.1) router (192.0.2.1) <-> (192.0.2.2) wan
+#
+# docker masquerade is off on both networks
+# so any nat you see is done by the router
+
+x-node: &node
+  build: .
+  image: nft-lab-nat
+  cap_add: [NET_ADMIN]
+
+services:
+  router:
+    <<: *node
+    hostname: router
+    environment: { ROLE: router }
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./rules:/rules:ro
+    networks:
+      lan: { ipv4_address: 10.0.1.1 }
+      wan: { ipv4_address: 192.0.2.1 }
+
+  lan:
+    <<: *node
+    hostname: lan
+    environment: { ROLE: lan, NAME: lan-server }
+    networks:
+      lan: { ipv4_address: 10.0.1.2 }
+    depends_on: [router]
+
+  wan:
+    <<: *node
+    hostname: wan
+    environment: { ROLE: wan, NAME: wan-server }
+    networks:
+      wan: { ipv4_address: 192.0.2.2 }
+
+# nat-unprotected: docker 28+ drops packets sent to a container from another
+# bridge. lan -> wan via router is exactly that, so turn it off.
+#
+# not using internal: true, docker drops traffic leaving the subnet there.
+
+networks:
+  lan:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        # docker bridge takes .254 so router can be .1
+        - { subnet: 10.0.1.0/24, gateway: 10.0.1.254 }
+  wan:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        - { subnet: 192.0.2.0/24, gateway: 192.0.2.254 }

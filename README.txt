@@ -4,6 +4,12 @@ NFT LAB
 
 A minimal lab to understand how source and destination IP/ports work in nftables.
 
+=== WARNING
+
+This lab is for learning in a VM/test environment only.
+Examples in this repo use `flush ruleset`, which removes existing nftables rules.
+Do not run these rules directly on a production host.
+
 
 === CONCEPTS
 

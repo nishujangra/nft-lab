@@ -1,0 +1,11 @@
+flush ruleset
+
+table ip nat {
+    chain postrouting {
+        type nat hook postrouting priority srcnat;
+        policy accept;
+
+        # lan -> internet, source becomes 192.0.2.1
+        oifname "wan0" ip saddr 10.0.1.0/24 counter snat to 192.0.2.1
+    }
+}

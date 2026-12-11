@@ -1,0 +1,21 @@
+flush ruleset
+
+table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat;
+        policy accept;
+
+        # no iifname here, so lan clients can use the public address too
+        ip daddr 192.0.2.1 tcp dport 8080 counter dnat to 10.0.1.2:80
+    }
+
+    chain postrouting {
+        type nat hook postrouting priority srcnat;
+        policy accept;
+
+        oifname "wan0" ip saddr 10.0.1.0/24 counter masquerade
+
+        # hairpin: reply must come back via router, not directly
+        oifname "lan0" ip saddr 10.0.1.0/24 ct status dnat counter masquerade
+    }
+}
